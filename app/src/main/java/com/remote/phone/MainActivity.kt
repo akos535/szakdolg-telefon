@@ -76,5 +76,5 @@ enum class AppDestinations(
     val icon: ImageVector
 ) {
     HOME("Home", Icons.Outlined.Home),
-    CONNECT("Csatlakozás", Icons.Outlined.Settings)
+    CONNECT("Connect", Icons.Outlined.Settings)
 }

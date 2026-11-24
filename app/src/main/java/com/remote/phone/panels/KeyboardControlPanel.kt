@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
+import androidx.compose.material.icons.automirrored.filled.KeyboardReturn
 import androidx.compose.material.icons.outlined.KeyboardCapslock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -188,10 +189,11 @@ fun KeyboardControlPanel(connectionViewModel: ConnectionViewModel = viewModel())
 			val modifier = Modifier.weight(1f).height(32.dp)
 			ModifierToggle("Ctrl", control, {control = !control}, modifier)
 			ModifierToggle("Win", windows, {windows = !windows}, modifier)
+			ModifierToggle("Alt", alt, {alt = !alt}, modifier)
 
 			Button(
 				onClick = {connectionViewModel.keypress("SPACE")},
-				modifier = Modifier.weight(3f).height(32.dp),
+				modifier = Modifier.weight(4f).height(32.dp),
 				contentPadding = PaddingValues(0.dp),
 				shape = RoundedCornerShape(4.dp),
 				colors = ButtonDefaults.buttonColors(
@@ -201,9 +203,19 @@ fun KeyboardControlPanel(connectionViewModel: ConnectionViewModel = viewModel())
 			) {
 				Text("")
 			}
-
-			ModifierToggle("Alt", alt, {alt = !alt}, modifier)
 			ModifierToggle("altGr", altGr, {altGr = !altGr}, modifier)
+			Button(
+				onClick = {connectionViewModel.keypress("RETURN")},
+				modifier = Modifier.weight(2f).height(32.dp),
+				contentPadding = PaddingValues(0.dp),
+				shape = RoundedCornerShape(4.dp),
+				colors = ButtonDefaults.buttonColors(
+					containerColor = Color.LightGray,
+					contentColor = Color.Black
+				)
+			) {
+				Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardReturn, contentDescription = "Enter")
+			}
 		}
 
 		Row(

@@ -4,14 +4,19 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
@@ -46,37 +51,44 @@ fun MediaControlPanel(connectionViewModel: ConnectionViewModel = viewModel()) {
 	val artwork = mediaInfo?.thumbnail
 
 	Column(
-		modifier = Modifier.fillMaxWidth(),
+		modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
 		verticalArrangement = Arrangement.Bottom
 	) {
-		Box(
-			modifier = Modifier
-				.padding(20.dp)
-				.fillMaxWidth()
-				.aspectRatio(1f)
-				.dropShadow(
-					shape = RoundedCornerShape(12.dp),
-					shadow = Shadow(
-						radius = 8.dp,
-						color = Color.Black,
-						offset = DpOffset((4).dp, (4).dp)
+		BoxWithConstraints(
+			modifier = Modifier.fillMaxSize(),
+			contentAlignment = Alignment.Center
+		) constraints@{
+			val boxSize = minOf(
+				this@constraints.maxWidth,
+				this@constraints.maxHeight / 2
+			)
+			Box(
+				modifier = Modifier
+					.size(boxSize)
+					.padding(20.dp)
+					.dropShadow(
+						shape = RoundedCornerShape(12.dp),
+						shadow = Shadow(
+							radius = 8.dp,
+							color = Color.Black,
+							offset = DpOffset((4).dp, (4).dp)
+						))
+					.background(
+						color = Color.DarkGray,
+						shape = RoundedCornerShape(12.dp))
+			) {
+				if(artwork != null) {
+					Image(
+						bitmap = artwork.asImageBitmap(),
+						contentDescription = "Thumbnail Image",
+						modifier = Modifier.matchParentSize(),
+						contentScale = ContentScale.Crop,
+						filterQuality = FilterQuality.High
 					)
-				)
-				.background(
-					color = Color.DarkGray,
-					shape = RoundedCornerShape(12.dp)
-				)
-		) {
-			if(artwork != null) {
-				Image(
-					bitmap = artwork.asImageBitmap(),
-					contentDescription = "Thumbnail Image",
-					modifier = Modifier.matchParentSize(),
-					contentScale = ContentScale.Crop,
-					filterQuality = FilterQuality.High
-				)
+				}
 			}
 		}
+
 
 		Row(
 			modifier = Modifier.fillMaxWidth().padding(10.dp),
@@ -85,10 +97,10 @@ fun MediaControlPanel(connectionViewModel: ConnectionViewModel = viewModel()) {
 			Text(mediaInfo?.title ?: "Nothing is playing", fontSize = 20.sp)
 		}
 		Row(
-			modifier = Modifier.fillMaxWidth().padding(5.dp),
+			modifier = Modifier.fillMaxWidth().padding(start = 5.dp, end = 5.dp, top = 5.dp),
 			horizontalArrangement = Arrangement.Center,
 		) {
-			Text(mediaInfo?.artist ?: "", fontSize = 15.sp)
+			Text(mediaInfo?.artist ?: "", fontSize = 10.sp)
 		}
 
 		Row(

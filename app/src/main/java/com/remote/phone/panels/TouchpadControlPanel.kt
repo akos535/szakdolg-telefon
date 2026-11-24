@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -60,7 +61,7 @@ fun TouchpadControlPanel(connectionViewModel: ConnectionViewModel = viewModel())
 		) {
 			Button(
 				onClick = {connectionViewModel.mouseClick("left")},
-				modifier = Modifier.weight(1f)
+				modifier = Modifier.weight(1f).height(70.dp)
 					.padding(5.dp)
 					.dropShadow(
 						shape = RoundedCornerShape(12.dp),
@@ -75,7 +76,8 @@ fun TouchpadControlPanel(connectionViewModel: ConnectionViewModel = viewModel())
 			) { }
 			Button(
 				onClick = {connectionViewModel.mouseClick("right")},
-				modifier = Modifier.weight(1f)
+				modifier = Modifier.weight(1f).height(7git
+						0.dp)
 					.padding(5.dp)
 					.dropShadow(
 						shape = RoundedCornerShape(8.dp),

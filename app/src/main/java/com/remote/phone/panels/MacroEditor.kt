@@ -68,12 +68,15 @@ fun MacroEditor(
 	}
 
 	val keys = listOf(
+		"Esc" to "ESCAPE",
 		"Shift" to "SHIFT",
 		"Ctrl" to "CONTROL",
 		"Enter" to "RETURN",
 		"Win" to "LWIN",
 		"Alt" to "LMENU",
 		"AltGr" to "RMENU",
+		"0" to "ZERO", "1" to "ONE", "2" to "TWO", "3" to "THREE", "4" to "FOUR",
+		"5" to "FIVE", "6" to "SIX", "7" to "SEVEN", "8" to "EIGHT", "9" to "NINE",
 		"A" to "A", "B" to "B", "C" to "C", "D" to "D", "E" to "E", "F" to "F", "G" to "G", "H" to "H", "I" to "I",
 		"J" to "J", "K" to "K", "L" to "L", "M" to "M", "N" to "N", "O" to "O", "P" to "P", "Q" to "Q", "R" to "R",
 		"S" to "S", "T" to "T", "U" to "U", "V" to "V", "W" to "W", "X" to "X", "Y" to "Y", "Z" to "Z"
@@ -122,7 +125,7 @@ fun MacroEditor(
 		if (steps.isEmpty()) {
 			Text("Your macro has no steps yet.")
 		}
-
+		
 		steps.toList().forEach { step ->
 			key(step.id) {
 				Card(
