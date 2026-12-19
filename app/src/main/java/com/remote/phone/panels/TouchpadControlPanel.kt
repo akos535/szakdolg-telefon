@@ -76,8 +76,7 @@ fun TouchpadControlPanel(connectionViewModel: ConnectionViewModel = viewModel())
 			) { }
 			Button(
 				onClick = {connectionViewModel.mouseClick("right")},
-				modifier = Modifier.weight(1f).height(7git
-						0.dp)
+				modifier = Modifier.weight(1f).height(70.dp)
 					.padding(5.dp)
 					.dropShadow(
 						shape = RoundedCornerShape(8.dp),
